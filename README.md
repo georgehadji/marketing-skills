@@ -4,7 +4,7 @@ Twelve [Claude Code](https://code.claude.com/docs) skills that take a small busi
 
 The skills share one set of business files, so you explain your business once. They are written in Greek, for the Greek market.
 
-> **Στα ελληνικά:** 12 skills που δουλεύουν το marketing μιας μικρής επιχείρησης βήμα-βήμα. Κάνε την [εγκατάσταση](#installation), άνοιξε το Claude Code στον φάκελο της επιχείρησής σου και γράψε `/themelia`. Μετά γράψε `/ariadni` για να βρεις από πού να ξεκινήσεις.
+> **Στα ελληνικά:** 12 skills που δουλεύουν το marketing μιας μικρής επιχείρησης βήμα-βήμα. Κάνε την [εγκατάσταση με ένα μήνυμα](#easiest-way-ask-claude-code--με-ένα-μήνυμα) ή ακολούθησε τις [αναλυτικές οδηγίες για Windows](#αναλυτικές-οδηγίες-για-windows). Μετά άνοιξε το Claude Code στον φάκελο της επιχείρησής σου και γράψε `/themelia`, και στη συνέχεια `/ariadni` για να βρεις από πού να ξεκινήσεις.
 
 ## What makes them useful
 
@@ -16,7 +16,27 @@ The skills share one set of business files, so you explain your business once. T
 
 ## Installation
 
-You need [Claude Code](https://code.claude.com/docs) and Git. The skills are plain Markdown files, with no scripts or dependencies.
+You need [Claude Code](https://code.claude.com/docs). The skills are plain Markdown files, with no scripts or dependencies.
+
+### Easiest way: ask Claude Code / Με ένα μήνυμα
+
+Open a Claude Code session, paste this message and approve the steps it asks for.
+
+Άνοιξε ένα session στο Claude Code, επικόλλησε αυτό το μήνυμα και έγκρινε τα βήματα που θα σου ζητήσει:
+
+```text
+Εγκατάστησε τα skills από το https://github.com/georgehadji/marketing-skills
+Αντίγραψε και τους 12 φακέλους που είναι μέσα στο .claude/skills του repository
+στον προσωπικό μου φάκελο .claude/skills. Αν υπάρχει ήδη skill με το ίδιο όνομα,
+ρώτησέ με πριν το αντικαταστήσεις. Στο τέλος έλεγξε ότι υπάρχει το
+themelia/SKILL.md και πες μου τι να κάνω μετά.
+```
+
+Then open a new session in your business folder and type `/themelia`. / Μετά άνοιξε νέο session στον φάκελο της επιχείρησής σου και γράψε `/themelia`.
+
+### With commands
+
+These steps need Git.
 
 **macOS, Linux or Git Bash**
 
@@ -37,6 +57,51 @@ Copy-Item -Recurse -Force marketing-skills\.claude\skills\* "$HOME\.claude\skill
 Copy all 12 folders together, because they share the files in `themelia`. To install for a single project, copy them into that project's `.claude/skills/` folder instead.
 
 To update, run `git -C marketing-skills pull` and repeat the copy step. This overwrites any changes you made to the installed copies.
+
+### Αναλυτικές οδηγίες για Windows
+
+*Step-by-step Windows instructions in Greek, with no Git needed.*
+
+**1. Εγκατάσταση του Claude Code**
+
+Χρειάζεσαι λογαριασμό Claude με πρόσβαση στο Claude Code. Αν δεν το έχεις ήδη, ακολούθησε τις [οδηγίες εγκατάστασης](https://code.claude.com/docs).
+
+**2. Λήψη των skills**
+
+1. Στην [αρχική σελίδα του repository](https://github.com/georgehadji/marketing-skills), πάτησε το πράσινο κουμπί **Code** και μετά **Download ZIP**.
+2. Στις Λήψεις, κάνε δεξί κλικ στο `marketing-skills-main.zip` και διάλεξε **Εξαγωγή όλων**.
+3. Άνοιξε τον νέο φάκελο μέχρι να δεις το `README.md` και τον φάκελο `.claude`.
+
+**3. Αντιγραφή στον σωστό φάκελο**
+
+1. Άνοιξε το `.claude` και μετά το `skills`. Θα δεις 12 φακέλους, από `archimidis` έως `themelia`.
+2. Επίλεξέ τους όλους με `Ctrl+A` και αντίγραψέ τους με `Ctrl+C`.
+3. Άνοιξε το PowerShell από το μενού Έναρξη και τρέξε τις δύο εντολές. Η πρώτη δημιουργεί τον φάκελο προορισμού, αν δεν υπάρχει, και η δεύτερη τον ανοίγει:
+
+   ```powershell
+   New-Item -ItemType Directory -Force "$HOME\.claude\skills"
+   explorer "$HOME\.claude\skills"
+   ```
+
+4. Κάνε επικόλληση με `Ctrl+V`. Αν τα Windows ρωτήσουν για αντικατάσταση, υπάρχουν ήδη skills με το ίδιο όνομα. Η αντικατάσταση σβήνει τυχόν δικές σου αλλαγές σε αυτά.
+
+**4. Έλεγχος**
+
+```powershell
+Test-Path "$HOME\.claude\skills\themelia\SKILL.md"
+```
+
+Αν δεις `True`, τα αρχεία είναι στη σωστή θέση. Αν δεις `False`, συνήθως υπάρχει ένας επιπλέον φάκελος στη μέση, π.χ. `.claude\skills\skills\themelia`.
+
+**5. Πρώτη χρήση**
+
+1. Άνοιξε **νέο** session του Claude Code στον φάκελο της επιχείρησής σου. Στην εφαρμογή, διάλεξε τον φάκελο στην καρτέλα Code. Στο τερματικό, πήγαινε στον φάκελο και γράψε `claude`.
+2. Γράψε `/themelia` και διάλεξε **Προφίλ**. Παίρνει περίπου 10 λεπτά.
+3. Γράψε `/ariadni`, για να βρεις από πού να ξεκινήσεις.
+
+Αν οι εντολές δεν εμφανίζονται, κλείσε το Claude Code και άνοιξέ το ξανά.
+
+**Ενημέρωση:** κατέβασε ξανά το ZIP και επανάλαβε το βήμα 3. Τα στοιχεία της επιχείρησής σου δεν επηρεάζονται, γιατί βρίσκονται στον δικό της φάκελο `marketing`.
 
 ## Quick start
 
